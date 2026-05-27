@@ -1,6 +1,6 @@
 'use client'
 
-import { WagmiConfig } from 'wagmi'
+import { WagmiProvider } from 'wagmi'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ConnectKitProvider } from 'connectkit'
 import { config } from '@/lib/config'
@@ -17,10 +17,10 @@ export function Web3Provider({
   const [queryClient] = useState(() => new QueryClient())
 
   return (
-    <WagmiConfig config={config} initialState={initialState}>
+    <WagmiProvider config={config} initialState={initialState}>
       <QueryClientProvider client={queryClient}>
         <ConnectKitProvider>{children}</ConnectKitProvider>
       </QueryClientProvider>
-    </WagmiConfig>
+    </WagmiProvider>
   )
 }
