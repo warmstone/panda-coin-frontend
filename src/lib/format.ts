@@ -17,9 +17,10 @@ export function formatBlocksToTime(blocks: bigint): string {
   return `${Math.round(seconds / 86400)}d`
 }
 
-export function formatAPR(rewardRate: bigint, totalStaked: bigint): string {
-  const BLOCKS_PER_DAY = 7200n
-  if (totalStaked === 0n) return '0.00%'
-  const apr = (rewardRate * BLOCKS_PER_DAY * 365n * 10000n) / totalStaked
-  return `${(Number(apr) / 10000).toFixed(2)}%`
+export function formatAPR(rewardRate: bigint, _totalStaked: bigint): string {
+  const BLOCKS_PER_YEAR = 7200n * 365n // 2,628,000
+  // rewardRate is per-staked-token per block, 18-decimal precision
+  // APR = rewardRate * blocksPerYear / 1e18 * 100
+  const aprScaled = (rewardRate * BLOCKS_PER_YEAR * 10000n) / (10n ** 18n)
+  return `${(Number(aprScaled) / 10000).toFixed(2)}%`
 }
