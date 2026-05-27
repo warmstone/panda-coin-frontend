@@ -52,30 +52,35 @@ export function usePools() {
 
   const pools: PoolData[] =
     poolsData?.map((r, i) => {
-      const p = r.result as unknown as [
-        `0x${string}`,
-        bigint,
-        bigint,
-        bigint,
-        bigint,
-        bigint,
-        bigint,
-        bigint,
-        boolean,
-        boolean,
-      ]
+      // viem decodes named tuple components as an object, not an array
+      const p = r.result as Record<string, unknown> | undefined
+      if (!p) {
+        return {
+          poolId: i,
+          stTokenAddress: '0x0000000000000000000000000000000000000000' as `0x${string}`,
+          rewardRate: 0n,
+          lockBlocks: 0n,
+          startBlock: 0n,
+          endBlock: 0n,
+          lastRewardBlock: 0n,
+          accPandaCoinPerST: 0n,
+          stTokenAmount: 0n,
+          exists: false,
+          paused: false,
+        }
+      }
       return {
         poolId: i,
-        stTokenAddress: p[0],
-        rewardRate: p[1],
-        lockBlocks: p[2],
-        startBlock: p[3],
-        endBlock: p[4],
-        lastRewardBlock: p[5],
-        accPandaCoinPerST: p[6],
-        stTokenAmount: p[7],
-        exists: p[8],
-        paused: p[9],
+        stTokenAddress: (p.stTokenAddress ?? p[0]) as `0x${string}`,
+        rewardRate: (p.rewardRate ?? p[1] ?? 0n) as bigint,
+        lockBlocks: (p.lockBlocks ?? p[2] ?? 0n) as bigint,
+        startBlock: (p.startBlock ?? p[3] ?? 0n) as bigint,
+        endBlock: (p.endBlock ?? p[4] ?? 0n) as bigint,
+        lastRewardBlock: (p.lastRewardBlock ?? p[5] ?? 0n) as bigint,
+        accPandaCoinPerST: (p.accPandaCoinPerST ?? p[6] ?? 0n) as bigint,
+        stTokenAmount: (p.stTokenAmount ?? p[7] ?? 0n) as bigint,
+        exists: (p.exists ?? p[8] ?? false) as boolean,
+        paused: (p.paused ?? p[9] ?? false) as boolean,
       }
     }) ?? []
 
