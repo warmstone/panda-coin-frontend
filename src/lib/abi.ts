@@ -1,6 +1,7 @@
+import type { Abi } from 'abitype'
 import PandaCoinStakeABI from '../../contract-abis/PandaCoinStake.json'
 
-export const pandaCoinStakeABI = PandaCoinStakeABI
+export const pandaCoinStakeABI = PandaCoinStakeABI as Abi
 
 export const erc20ABI = [
   {
