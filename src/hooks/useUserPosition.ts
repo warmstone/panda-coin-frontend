@@ -52,9 +52,9 @@ export function useUserPosition(
 
   const staked = (results?.[0]?.result as bigint) ?? 0n
   const pending = (results?.[1]?.result as bigint) ?? 0n
-  const withdrawAmt = results?.[2]?.result as [bigint, bigint] | undefined
-  const locked = withdrawAmt?.[0] ?? 0n
-  const withdrawable = withdrawAmt?.[1] ?? 0n
+  const withdrawAmt = results?.[2]?.result as Record<string, bigint> | [bigint, bigint] | undefined
+  const locked = (withdrawAmt && 'locked' in withdrawAmt ? withdrawAmt.locked : (withdrawAmt as [bigint, bigint])?.[0]) ?? 0n
+  const withdrawable = (withdrawAmt && 'withdrawable' in withdrawAmt ? withdrawAmt.withdrawable : (withdrawAmt as [bigint, bigint])?.[1]) ?? 0n
 
   return {
     data: { staked, pending, locked, withdrawable },
