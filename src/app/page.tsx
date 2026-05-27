@@ -8,7 +8,7 @@ import { isSupportedChain } from '@/lib/addresses'
 
 export default function Home() {
   const { isConnected, chainId } = useAccount()
-  const { pools, isLoading } = usePools()
+  const { pools, isLoading, error } = usePools()
   const chainSupported = chainId ? isSupportedChain(chainId) : true
 
   return (
@@ -16,6 +16,11 @@ export default function Home() {
       <Header />
 
       <main className="mx-auto max-w-2xl px-4 py-8">
+        {/* Debug info */}
+        <div className="mb-4 rounded-lg border border-gray-700 bg-gray-900/50 p-3 text-xs text-gray-400 font-mono">
+          chainId: {String(chainId)} | connected: {String(isConnected)} | pools: {pools.length} | loading: {String(isLoading)}
+          {error && <span className="text-red-400"> | error: {String(error)}</span>}
+        </div>
         {/* Unsupported chain warning */}
         {isConnected && !chainSupported && (
           <div className="mb-6 rounded-xl border border-red-800 bg-red-950/50 p-4 text-center text-sm text-red-400">
