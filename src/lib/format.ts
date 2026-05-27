@@ -19,17 +19,22 @@ export function formatTokenAmount(amount: bigint, decimals = 18): string {
 }
 
 export function formatBlocksToTime(blocks: bigint): string {
-  const seconds = Number(toBigInt(blocks)) * BLOCK_TIME_SECONDS
-  if (seconds < 60) return `${seconds}s`
-  if (seconds < 3600) return `${Math.round(seconds / 60)}m`
-  if (seconds < 86400) return `${Math.round(seconds / 3600)}h`
-  return `${Math.round(seconds / 86400)}d`
+  const b = toBigInt(blocks)
+  const seconds = Number(b) * BLOCK_TIME_SECONDS
+  let time: string
+  if (seconds < 60) time = `${seconds}s`
+  else if (seconds < 3600) time = `${Math.round(seconds / 60)}m`
+  else if (seconds < 86400) time = `${Math.round(seconds / 3600)}h`
+  else time = `${Math.round(seconds / 86400)}d`
+  return `${b.toString()} blocks (~${time})`
 }
 
 export function formatAPR(rewardRate: bigint): string {
-  const BLOCKS_PER_YEAR = 7200 * 365 // 2,628,000
-  const rate = Number(toBigInt(rewardRate))
-  if (rate === 0) return '0.00%'
-  const apr = (rate * BLOCKS_PER_YEAR) / 1e18 * 100
-  return `${apr.toFixed(2)}%`
+  const BLOCKS_PER_YEAR = 7200n * 365n // 2,628,000
+  const rate = toBigInt(rewardRate)
+  if (rate === 0n) return '0.00%'
+  // APR = rewardRate * blocksPerYear / 1e18 * 100
+  // Multiply by 10000 for 2 decimal places, then divide at the end
+  const aprScaled = (rate * BLOCKS_PER_YEAR * 10000n) / (10n ** 18n)
+  return `${(Number(aprScaled) / 10000).toFixed(2)}%`
 }
