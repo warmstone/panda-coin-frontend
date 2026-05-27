@@ -1,4 +1,4 @@
-import { http, createConfig, cookieStorage, createStorage } from 'wagmi'
+import { http, createConfig } from 'wagmi'
 import { getDefaultConfig } from 'connectkit'
 import { supportedChains } from './chains'
 
@@ -14,9 +14,5 @@ export const config = createConfig(
     appDescription: 'Stake tokens and earn PandaCoin rewards',
     appUrl: 'https://panda-stake.vercel.app',
     appIcon: '',
-    ssr: true,
-    storage: createStorage({
-      storage: cookieStorage,
-    }),
   })
 )

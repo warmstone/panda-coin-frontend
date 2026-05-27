@@ -54,6 +54,16 @@ export function PoolCard({ pool }: PoolCardProps) {
   const stakeDisabled = blockLoaded && !isActive
   const unstakeDisabled = blockLoaded && !isActive
 
+  const stakeReason = !blockLoaded
+    ? null
+    : pool.paused
+    ? 'Pool is paused'
+    : !isStarted
+    ? `Not started (current block: ${currentBlock}, start: ${pool.startBlock})`
+    : isEnded
+    ? `Ended (current block: ${currentBlock}, end: ${pool.endBlock})`
+    : null
+
   const connected = !!address
 
   const statusBadge = !blockLoaded
@@ -138,6 +148,13 @@ export function PoolCard({ pool }: PoolCardProps) {
       <div className="space-y-3">
         {connected ? (
           <>
+            {/* Disabled reason */}
+            {stakeDisabled && stakeReason && (
+              <div className="rounded-lg bg-gray-950 px-3 py-2 text-xs text-yellow-400">
+                {stakeReason}
+              </div>
+            )}
+
             {/* Stake / Unstake toggle */}
             <div className="flex gap-2">
               <button
