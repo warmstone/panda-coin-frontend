@@ -22,7 +22,7 @@ type ActionTab = 'stake' | 'unstake' | null
 
 export function PoolCard({ pool }: PoolCardProps) {
   const { address, chainId } = useAccount()
-  const { data: currentBlock = 0n } = useBlockNumber({ watch: false })
+  const { data: currentBlock } = useBlockNumber({ watch: true })
   const { data: position } = useUserPosition(pool.poolId, address, chainId)
   const { symbol, decimals, isETH } = useStakeToken(pool.stTokenAddress)
 
@@ -45,22 +45,26 @@ export function PoolCard({ pool }: PoolCardProps) {
 
   const [action, setAction] = useState<ActionTab>(null)
 
-  const isStarted = currentBlock >= pool.startBlock
-  const isEnded = currentBlock >= pool.endBlock
+  // If block number hasn't loaded yet, assume active (don't prematurely disable)
+  const blockLoaded = currentBlock != null
+  const isStarted = blockLoaded ? currentBlock >= pool.startBlock : true
+  const isEnded = blockLoaded ? currentBlock >= pool.endBlock : false
   const isActive = isStarted && !isEnded && !pool.paused
+
+  const stakeDisabled = blockLoaded && !isActive
+  const unstakeDisabled = blockLoaded && !isActive
 
   const connected = !!address
 
-  const statusBadge = pool.paused
+  const statusBadge = !blockLoaded
+    ? { text: 'Loading...', cls: 'bg-gray-600' }
+    : pool.paused
     ? { text: 'Paused', cls: 'bg-yellow-600' }
     : isEnded
     ? { text: 'Ended', cls: 'bg-yellow-700' }
     : isStarted
     ? { text: 'Active', cls: 'bg-green-600' }
     : { text: 'Upcoming', cls: 'bg-gray-600' }
-
-  const stakeDisabled = !isActive
-  const unstakeDisabled = !isActive
 
   // Estimate unstake request count
   const requestCount =
