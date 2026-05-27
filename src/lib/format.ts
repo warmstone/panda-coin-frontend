@@ -26,7 +26,7 @@ export function formatBlocksToTime(blocks: bigint): string {
   return `${Math.round(seconds / 86400)}d`
 }
 
-export function formatAPR(rewardRate: bigint, _totalStaked: bigint): string {
+export function formatAPR(rewardRate: bigint): string {
   const BLOCKS_PER_YEAR = 7200 * 365 // 2,628,000
   const rate = Number(toBigInt(rewardRate))
   if (rate === 0) return '0.00%'

@@ -97,7 +97,7 @@ export function PoolCard({ pool }: PoolCardProps) {
             </span>
           </div>
           <div className="mt-1 flex gap-4 text-xs text-gray-400">
-            <span>APR: {formatAPR(pool.rewardRate, pool.stTokenAmount)}</span>
+            <span>APR: {formatAPR(pool.rewardRate)}</span>
             <span>Lock: {formatBlocksToTime(pool.lockBlocks)}</span>
             <span>
               TVL: {formatTokenAmount(pool.stTokenAmount, decimals)} {symbol}
