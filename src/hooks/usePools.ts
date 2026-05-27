@@ -2,6 +2,7 @@ import { useReadContract, useReadContracts } from 'wagmi'
 import { useAccount } from 'wagmi'
 import { pandaCoinStakeABI } from '@/lib/abi'
 import { getContractAddress } from '@/lib/addresses'
+import { supportedChains } from '@/lib/chains'
 
 export interface PoolData {
   poolId: number
@@ -18,9 +19,10 @@ export interface PoolData {
 }
 
 function getAddress(chainId?: number): `0x${string}` {
-  if (!chainId) return '0x0000000000000000000000000000000000000000'
+  // Default to first supported chain when wallet not connected
+  const id = chainId ?? supportedChains[0].id
   try {
-    return getContractAddress(chainId)
+    return getContractAddress(id)
   } catch {
     return '0x0000000000000000000000000000000000000000'
   }
