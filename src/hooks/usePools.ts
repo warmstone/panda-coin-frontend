@@ -30,12 +30,15 @@ function getAddress(chainId?: number): `0x${string}` {
 
 export function usePools() {
   const { chainId } = useAccount()
-  const address = getAddress(chainId)
+  // When wallet not connected, fall back to first supported chain
+  const chainIdOrFallback = chainId ?? supportedChains[0].id
+  const address = getAddress(chainIdOrFallback)
 
   const { data: poolLength, isError: lenError } = useReadContract({
     abi: pandaCoinStakeABI,
     address,
     functionName: 'poolLength',
+    chainId: chainIdOrFallback,
   })
 
   const count = poolLength ? Number(poolLength) : 0
@@ -45,6 +48,7 @@ export function usePools() {
     address,
     functionName: 'getPool' as const,
     args: [BigInt(i)],
+    chainId: chainIdOrFallback,
   }))
 
   const { data: poolsData, isLoading } = useReadContracts({
